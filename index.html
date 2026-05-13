@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Operators Ultra Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-box">JS</div>
+                <span>DevCore</span>
+            </div>
+            <nav>
+                <p class="nav-title">Navegação</p>
+                <ul>
+                    <li><a href="#arithmetic" class="nav-link">Aritméticos</a></li>
+                    <li><a href="#assignment" class="nav-link">Atribuição</a></li>
+                    <li><a href="#comparison" class="nav-link">Comparação</a></li>
+                    <li><a href="#logical" class="nav-link">Lógicos</a></li>
+                    <li><a href="#special" class="nav-link">Especiais</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="glass-header">
+                <div class="search-wrapper">
+                    <input type="text" id="opSearch" placeholder="🔍 Buscar operador...">
+                </div>
+                <div class="system-info">
+                    <span id="clock">00:00:00</span>
+                    <div class="status-badge">Online</div>
+                </div>
+            </header>
+
+            <section class="hero-section">
+                <h1>Operadores <span class="accent">JavaScript</span></h1>
+                <p>A central de comando definitiva para sua lógica de programação.</p>
+            </section>
+
+            <section class="ide-container">
+                <div class="ide-header">
+                    <div class="ide-tabs">
+                        <div class="tab active">playground.js</div>
+                    </div>
+                </div>
+                <div class="ide-body">
+                    <div class="line-numbers">
+                        <span>1</span><span>2</span><span>3</span>
+                    </div>
+                    <div class="code-input">
+                        <span class="keyword">const</span> result = <input type="text" id="labInput" placeholder="10 + 5 * 2">
+                        <div id="labOutput">// O resultado aparecerá aqui</div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="grid-layout" id="operatorsGrid">
+                <article class="operator-card" id="arithmetic">
+                    <div class="card-header">
+                        <span class="icon">➕</span>
+                        <h3>Aritméticos</h3>
+                    </div>
+                    <p>Operações básicas de matemática.</p>
+                    <div class="snippet">
+                        <pre><code>x ** y; // Potência</code></pre>
+                        <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                    </div>
+                </article>
+
+                <article class="operator-card" id="assignment">
+                    <div class="card-header">
+                        <span class="icon">📝</span>
+                        <h3>Atribuição</h3>
+                    </div>
+                    <p>Atribui valores a variáveis com operações.</p>
+                    <div class="snippet">
+                        <pre><code>x += 10; // x = x + 10</code></pre>
+                        <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                    </div>
+                </article>
+
+                <article class="operator-card" id="comparison">
+                    <div class="card-header">
+                        <span class="icon">⚖️</span>
+                        <h3>Comparação</h3>
+                    </div>
+                    <p>Compara operandos e retorna booleanos.</p>
+                    <div class="snippet">
+                        <pre><code>a === b; // Valor e Tipo</code></pre>
+                        <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                    </div>
+                </article>
+
+                <article class="operator-card" id="logical">
+                    <div class="card-header">
+                        <span class="icon">🧠</span>
+                        <h3>Lógicos</h3>
+                    </div>
+                    <p>Determina a lógica entre valores.</p>
+                    <div class="snippet">
+                        <pre><code>isTrue && isFalse;</code></pre>
+                        <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                    </div>
+                </article>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

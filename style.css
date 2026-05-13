@@ -1,0 +1,184 @@
+:root {
+    --primary: #00d2ff;
+    --secondary: #9d50bb;
+    --bg-dark: #080a0f;
+    --card-bg: #11141d;
+    --border: rgba(255, 255, 255, 0.08);
+    --text: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; } /* Faz os botões da lateral funcionarem suavemente */
+
+body {
+    background: var(--bg-dark);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+}
+
+.app-container { display: flex; }
+
+/* Sidebar Futurista */
+.sidebar {
+    width: 280px;
+    height: 100vh;
+    background: #0d1117;
+    border-right: 1px solid var(--border);
+    position: fixed;
+    padding: 40px 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 50px;
+}
+
+.logo-box {
+    background: linear-gradient(45deg, var(--primary), var(--secondary));
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.nav-title {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #444;
+    margin-bottom: 15px;
+}
+
+.sidebar ul { list-style: none; }
+
+.nav-link {
+    text-decoration: none;
+    color: #8b949e;
+    padding: 12px 15px;
+    display: block;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    background: rgba(255,255,255,0.05);
+    color: var(--primary);
+    transform: translateX(5px);
+}
+
+/* Conteúdo */
+.main-content { margin-left: 280px; flex: 1; padding: 0 50px 50px; }
+
+.glass-header {
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(8, 10, 15, 0.8);
+    backdrop-filter: blur(15px);
+}
+
+#opSearch {
+    background: #161b22;
+    border: 1px solid var(--border);
+    padding: 12px 25px;
+    border-radius: 30px;
+    color: white;
+    width: 400px;
+    outline: none;
+    transition: 0.3s;
+}
+
+#opSearch:focus { border-color: var(--primary); box-shadow: 0 0 15px rgba(0, 210, 255, 0.2); }
+
+.hero-section { padding: 60px 0; }
+.hero-section h1 { font-size: 3.5rem; }
+.accent { color: var(--primary); text-shadow: 0 0 30px rgba(0, 210, 255, 0.4); }
+
+/* IDE / Playground */
+.ide-container {
+    background: #010409;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 50px;
+}
+
+.ide-header { background: #161b22; padding: 10px 20px; }
+.tab { width: fit-content; background: var(--bg-dark); padding: 8px 20px; border-radius: 8px 8px 0 0; font-family: 'JetBrains Mono'; font-size: 0.8rem; }
+
+.ide-body { display: flex; padding: 25px; gap: 20px; font-family: 'JetBrains Mono'; }
+.line-numbers { color: #30363d; display: flex; flex-direction: column; }
+.code-input { flex: 1; font-size: 1.2rem; }
+.keyword { color: #ff7b72; }
+
+#labInput {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #30363d;
+    color: #a5d6ff;
+    width: 60%;
+    outline: none;
+    font-family: inherit;
+}
+
+#labOutput { margin-top: 15px; color: #7ee787; }
+
+/* Grid de Cards */
+.grid-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 30px;
+}
+
+.operator-card {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    position: relative;
+    transition: 0.4s;
+}
+
+.operator-card:hover { border-color: var(--primary); transform: translateY(-10px); }
+
+.card-header { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+.icon { font-size: 1.5rem; }
+
+.snippet {
+    margin-top: 20px;
+    background: #080a0f;
+    padding: 15px;
+    border-radius: 10px;
+    position: relative;
+}
+
+.copy-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--primary);
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.7rem;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+@media (max-width: 1000px) {
+    .sidebar { display: none; }
+    .main-content { margin-left: 0; }
+}
